@@ -38,7 +38,6 @@ export async function POST(req: Request) {
         generationConfig: {
           maxOutputTokens: siteConfig.geminiConfig.maxOutputTokens,
           temperature: siteConfig.geminiConfig.temperature,
-          thinkingConfig: { thinkingBudget: 0 },
         }
       })
     });

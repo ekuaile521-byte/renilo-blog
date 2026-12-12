@@ -13,7 +13,7 @@ export default function LabComments({ pageId }: { pageId?: string }) {
   const pathname = usePathname();
 
   useEffect(() => {
-    if (!containerRef.current) return;
+    if (!containerRef.current || !siteConfig.gitalkConfig.clientID) return;
 
     // 清空之前的评论区，防止切换月份时叠加
     containerRef.current.innerHTML = '';

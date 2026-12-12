@@ -13,7 +13,7 @@ export default function Comments() {
   const pathname = usePathname();
 
   useEffect(() => {
-    if (!containerRef.current) return;
+    if (!containerRef.current || !siteConfig.gitalkConfig.clientID) return;
 
     // 清空之前的评论区（防止 Next.js 路由切换时重复渲染）
     containerRef.current.innerHTML = '';

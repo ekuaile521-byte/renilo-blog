@@ -71,6 +71,6 @@ export const siteConfig = {
     maxOutputTokens: 150,
     temperature: 0.85,
   },
-  friendLinkApplyFormat: "名称：ReniloのBlog\n简介：记录生活与灵感\n链接：https://renilo.xyz.ci\n头像：https://renilo.xyz.ci/siamese-cat.png",
+  friendLinkApplyFormat: "名称：ReniloのBlog\n简介：记录生活与灵感\n链接：https://duoyucv.cv\n头像：https://duoyucv.cv/siamese-cat.png",
   enableLevelSystem: true,
 };

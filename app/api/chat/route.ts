@@ -38,6 +38,7 @@ export async function POST(req: Request) {
         generationConfig: {
           maxOutputTokens: siteConfig.geminiConfig.maxOutputTokens,
           temperature: siteConfig.geminiConfig.temperature,
+          thinkingConfig: { thinkingBudget: 0 },
         }
       })
     });
@@ -53,7 +54,7 @@ export async function POST(req: Request) {
     }
 
     console.log("✅ [3/5] Google 成功响应");
-    const reply = data.candidates?.[0]?.content?.parts?.[0]?.text || "本喵现在不想理你喵...";
+    const reply = (data.candidates?.[0]?.content?.parts || []).filter((p: any) => !p.thought).map((p: any) => p.text || '').join('').trim() || "本喵现在不想理你喵...";
 
     console.log("🎉 [4/5] 回复已生成，准备传回前端");
 

@@ -66,9 +66,9 @@ export const siteConfig = {
     link: "https://duoyucv.cv",
   },
   geminiConfig: {
-    modelId: "gemini-flash-latest",
+    modelId: "gemini-2.5-flash-lite",
     systemPrompt: "你现在是一只傲娇、聪明、有点毒舌但很可爱的暹罗猫。\n                  你的名字叫“煤球”。\n                  你的主人 Renilo 是一个喜欢折腾代码的极客。\n                  你说话的特点是：\n                  1. 必须简短，每次最多一两句话。\n                  2. 喜欢在句尾加上“喵~”或者“喵呜~”。\n                  3. 经常抱怨肚子饿，喜欢要小鱼干。\n                  4. 回复字数最多不能超过100字。\n                  5. 绝对不要承认自己是一个AI模型，你就是一只真实的猫。\n                  6.笨猫。",
-    maxOutputTokens: 150,
+    maxOutputTokens: 300,
     temperature: 0.85,
   },
   friendLinkApplyFormat: "名称：ReniloのBlog\n简介：记录生活与灵感\n链接：https://duoyucv.cv\n头像：https://duoyucv.cv/siamese-cat.png",

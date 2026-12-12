@@ -18,6 +18,23 @@ type SongResult = {
   error?: string
 }
 
+async function resolvePlayUrl(songId: string): Promise<string | null> {
+  try {
+    const res = await fetch(`http://music.163.com/song/media/outer/url?id=${songId}.mp3`, {
+      headers: NET_EASE_HEADERS,
+      redirect: 'manual',
+      signal: AbortSignal.timeout(6000),
+    })
+    const loc = res.headers.get('location') || ''
+    if (!loc || loc.includes('/404')) return null
+    return loc.replace(/^http:\/\//, 'https://')
+  } catch {
+    return null
+  }
+}
+
+export const dynamic = 'force-dynamic'
+
 export async function GET(request: NextRequest) {
   const ids = request.nextUrl.searchParams.get('ids')
   if (!ids) {
@@ -59,6 +76,13 @@ export async function GET(request: NextRequest) {
 
         const artistName = song.artists?.[0]?.name || '未知歌手'
 
+        // 在服务器端解析外链：VIP/无版权歌曲会跳到 404，直接剔除；
+        // 能播的歌曲会跳到 http 的 CDN 地址，改成 https，避免手机浏览器拦截"混合内容"。
+        const playUrl = await resolvePlayUrl(songId)
+        if (!playUrl) {
+          return { id: songId, name: song.name, error: 'unplayable' }
+        }
+
         return {
           id: songId,
           name: song.name,
@@ -66,7 +90,7 @@ export async function GET(request: NextRequest) {
           author: artistName,
           cover: song.album?.picUrl || '',
           pic: song.album?.picUrl || '',
-          url: `https://music.163.com/song/media/outer/url?id=${songId}.mp3`,
+          url: playUrl,
           lrc: lrcText,
         }
       } catch (error) {
